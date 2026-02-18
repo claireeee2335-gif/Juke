@@ -80,9 +80,21 @@ body {
   z-index: 5;
 }
 
+.controls {
+  position: absolute;
+  top: 1050px;   /* ← pushes buttons UP visually */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  z-index: 5;
+}
+
 .controls img {
   width: 50px;
   cursor: pointer;
+}
+
 }
 
 /* RIGHT SIDE */

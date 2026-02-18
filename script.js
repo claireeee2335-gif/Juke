@@ -13,30 +13,51 @@ let player;
 /* ADD RECORD */
 addBtn.onclick = () => {
   const url = input.value.trim();
-  const id = extractVideoId(url);
-  if (!id) return;
+  const videoId = extractVideoId(url);
+
+  if (!videoId) {
+    alert("Invalid YouTube link");
+    return;
+  }
 
   const record = document.createElement("div");
   record.className = "record";
   record.draggable = true;
   record.style.backgroundImage =
-    `url(https://img.youtube.com/vi/${id}/0.jpg)`;
+    `url(https://img.youtube.com/vi/${videoId}/0.jpg)`;
 
   record.addEventListener("dragstart", e => {
-    e.dataTransfer.setData("videoId", id);
+    e.dataTransfer.setData("videoId", videoId);
   });
 
-  shelves[shelfIndex % 4].appendChild(record);
+  shelves[shelfIndex % shelves.length].appendChild(record);
   shelfIndex++;
   input.value = "";
 };
 
+/* SUPPORT ALL YOUTUBE LINKS */
 function extractVideoId(url) {
-  const match = url.match(/v=([^&]+)/);
-  return match ? match[1] : null;
+  try {
+    if (url.includes("youtu.be/")) {
+      return url.split("youtu.be/")[1].split("?")[0];
+    }
+
+    if (url.includes("watch?v=")) {
+      return new URL(url).searchParams.get("v");
+    }
+
+    if (url.includes("shorts/")) {
+      return url.split("shorts/")[1].split("?")[0];
+    }
+  } catch (e) {
+    return null;
+  }
+  return null;
 }
 
 /* DROP INTO JUKEBOX */
+dropZone.addEventListener("dragover", e => e.preventDefault());
+
 dropZone.addEventListener("drop", e => {
   e.preventDefault();
   const id = e.dataTransfer.getData("videoId");
@@ -50,8 +71,7 @@ dropZone.addEventListener("drop", e => {
   loadVideo(id);
 });
 
-
-/* YOUTUBE */
+/* YOUTUBE PLAYER */
 function loadVideo(id) {
   if (!player) {
     const tag = document.createElement("script");
