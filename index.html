@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Retro Jukebox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-layout">
+
+  <!-- JUKEBOX -->
+  <div class="left-panel">
+    <div class="jukebox-wrapper">
+
+      <img src="jukebox-frame.png" class="jukebox-frame">
+
+      <div class="vinyl-drop-zone" id="dropZone">
+        <div class="vinyl spinning" id="vinyl"></div>
+      </div>
+
+      <div class="controls">
+        <img src="btn-prev.png" id="prev">
+        <img src="btn-play.png" id="play">
+        <img src="btn-pause.png" id="pause">
+        <img src="btn-next.png" id="next">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SHELVES -->
+  <div class="right-panel">
+
+    <div class="input-section">
+      <input id="youtubeLink" placeholder="Paste YouTube link here">
+      <button id="addBtn">Add</button>
+    </div>
+
+    <div class="shelves">
+      <div class="shelf-row" id="shelf1"></div>
+      <div class="shelf-row" id="shelf2"></div>
+      <div class="shelf-row" id="shelf3"></div>
+      <div class="shelf-row" id="shelf4"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+

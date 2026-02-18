@@ -1,0 +1,143 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+
+  /* CLEAN wallpaper look */
+  background: url("bg.jpg") center center no-repeat;
+  background-size: cover;
+}
+
+/* LAYOUT */
+.main-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* LEFT SIDE (JUKEBOX) */
+.left-panel {
+  width: 40%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-left: 60px;
+}
+
+.jukebox-wrapper {
+  position: relative;
+  width: 380px;   /* proportional scale */
+}
+
+.jukebox-frame {
+  width: 100%;
+  display: block;
+}
+
+/* VINYL SLOT (aligned visually to your artwork) */
+.vinyl-drop-zone {
+  position: absolute;
+  top: 260px;   /* adjusted for your 1024x1536 art */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.vinyl {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: none;
+  background-size: cover;
+}
+
+/* SPIN ANIMATION */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinning {
+  animation: spin 3s linear infinite;
+}
+
+/* CONTROLS – positioned ABOVE base, not at very bottom */
+.controls {
+  position: absolute;
+  bottom: 120px;   /* <-- THIS FIXES BUTTON POSITION */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  z-index: 5;
+}
+
+.controls img {
+  width: 50px;
+  cursor: pointer;
+}
+
+/* RIGHT SIDE */
+.right-panel {
+  width: 60%;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* INPUT */
+.input-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.input-section input {
+  flex: 1;
+  padding: 14px;
+  font-size: 18px;
+  border-radius: 6px;
+  border: none;
+}
+
+.input-section button {
+  padding: 14px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: none;
+}
+
+/* BIG SHELVES */
+.shelves {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.shelf-row {
+  height: 180px;   /* BIG shelves now */
+  background: url("shelf.png") center center no-repeat;
+  background-size: 100% 100%;  /* forces full size */
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+  gap: 30px;
+}
+
+/* RECORD SIZE MATCHES SHELF */
+.record {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background-size: cover;
+  cursor: grab;
+}
